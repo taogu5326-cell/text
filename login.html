@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign in · Orbit</title>
+  <style>
+    body {
+      background: #f5f7fa;
+      color: #192b40;
+      margin: 0;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+    }
+    header {
+      padding: 20px 4%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #11273c;
+      color: #baccda;
+    }
+    strong {
+      color: white;
+      font-size: 21px;
+    }
+    .logo {
+      display: grid;
+      place-items: center;
+      background: #76ead0;
+      color: #122d3d;
+      border-radius: 12px;
+      width: 37px;
+      height: 37px;
+      font-size: 27px;
+    }
+    form {
+      max-width: 360px;
+      margin: 12vh auto;
+      padding: 36px;
+      border: 1px solid #dde3eb;
+      border-radius: 16px;
+      background: white;
+      box-shadow: 0 12px 40px #11273c09;
+    }
+    h1 {
+      margin: 0;
+      letter-spacing: -1px;
+    }
+    p {
+      color: #627285;
+      margin: 4px 0 28px;
+    }
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: 600;
+    }
+    input,
+    button {
+      display: block;
+      margin-top: 6px;
+      width: 100%;
+      font: inherit;
+      font-weight: 400;
+      padding: 12px;
+      box-sizing: border-box;
+      border-radius: 9px;
+      border: 1px solid #d8e0e7;
+    }
+    button {
+      color: white;
+      background: #007869;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    [role="alert"] {
+      min-height: 24px;
+      color: #ab3821;
+      margin: 8px 0;
+    }
+  </style>
+  <header>
+    <span class="logo">◎</span><strong>Orbit</strong
+    ><small>Product workspace</small>
+  </header>
+  <form method="post">
+    <h1>Sign in</h1>
+    <p>See your tasks and open the team workspace.</p>
+    <label
+      >Account name<input
+        name="name"
+        autocomplete="username"
+        required
+        maxlength="64"
+    /></label>
+    <label
+      >Password<input
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        required
+        maxlength="256"
+    /></label>
+    <div role="alert"></div>
+    <button>Sign in</button>
+  </form>
+  <script>
+    const form = document.querySelector("form");
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const button = form.querySelector("button");
+      button.disabled = true;
+      try {
+        const response = await fetch("/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        });
+        if (response.ok) location.reload();
+        else
+          form.querySelector("[role=alert]").textContent =
+            await response.text();
+      } catch {
+        form.querySelector("[role=alert]").textContent =
+          "Unable to reach the workspace.";
+      } finally {
+        button.disabled = false;
+      }
+    };
+  </script>
+</html>

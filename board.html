@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orbit · Product workspace</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f7fa;
+      font:
+        15px/1.5 system-ui,
+        sans-serif;
+      color: #192b40;
+    }
+    header,
+    nav,
+    .line,
+    footer,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    header {
+      background: #11273c;
+      color: white;
+      padding: 20px 4%;
+      flex-wrap: wrap;
+    }
+    strong {
+      font-size: 21px;
+      letter-spacing: -0.5px;
+    }
+    .logo {
+      display: grid;
+      place-items: center;
+      background: #76ead0;
+      color: #122d3d;
+      border-radius: 12px;
+      width: 37px;
+      height: 37px;
+      font-size: 27px;
+    }
+    .spacer {
+      flex: 1;
+    }
+    nav {
+      background: white;
+      border-bottom: 1px solid #dde3eb;
+      padding: 0 4%;
+      overflow: auto;
+      gap: 30px;
+    }
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #d8e0e7;
+      background: white;
+      padding: 10px 14px;
+      border-radius: 9px;
+      max-width: 100%;
+    }
+    button,
+    select {
+      cursor: pointer;
+    }
+    button {
+      font-weight: 600;
+    }
+    button:hover {
+      background: #e2f5f2;
+      color: #075954;
+    }
+    nav button {
+      border: none;
+      border-radius: 0;
+      border-bottom: 3px solid transparent;
+      padding: 17px 0;
+      white-space: nowrap;
+      color: #627285;
+    }
+    nav button.active {
+      border-color: #008577;
+      color: #007367;
+    }
+    .primary {
+      background: #007869;
+      color: white;
+      border-color: transparent;
+    }
+    .primary:hover {
+      background: #005e54;
+      color: white;
+    }
+    header button {
+      background: #203c51;
+      border-color: #466075;
+    }
+    main {
+      width: 92%;
+      margin: 38px auto;
+    }
+    .line {
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 32px;
+      letter-spacing: -1px;
+    }
+    small,
+    .muted {
+      color: #627285;
+      font-size: 14px;
+    }
+    input[type="search"] {
+      width: 340px;
+    }
+    .panel,
+    .card,
+    dialog {
+      background: white;
+      border: 1px solid #dee5ec;
+      border-radius: 14px;
+      box-shadow: 0 2px 4px #11273c06;
+    }
+    .row {
+      padding: 19px 22px;
+      flex-wrap: wrap;
+    }
+    .row + .row {
+      border-top: 1px solid #e6ebf0;
+    }
+    .link {
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 3px 0;
+      font-size: 17px;
+      min-width: 160px;
+      flex: 1;
+    }
+    .link small {
+      display: block;
+      font-weight: 400;
+    }
+    .badge,
+    b {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 7px;
+      color: #2360a5;
+      background: #eaf3ff;
+    }
+    .late {
+      color: #b33d2d;
+      background: #ffede8;
+    }
+    .done {
+      background: #def6ed;
+      color: #147053;
+    }
+    .board,
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    }
+    .board {
+      grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+    }
+    .column {
+      background: #eaf0f5;
+      border-radius: 12px;
+      padding: 10px;
+    }
+    h3 {
+      font-size: 15px;
+      padding: 6px 3px 15px;
+    }
+    h3:before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--dot);
+      margin-right: 8px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      align-items: start;
+      text-align: left;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+    .card span:last-child {
+      margin-top: auto;
+    }
+    .card small {
+      font-weight: 400;
+      white-space: pre-wrap;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+    }
+    .card,
+    .link,
+    a {
+      overflow-wrap: anywhere;
+    }
+    .empty {
+      text-align: center;
+      padding: 36px 8px;
+      color: #627285;
+    }
+    dialog {
+      width: min(590px, 96%);
+      padding: 26px;
+      max-height: 94dvh;
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #10283f66;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    label input:not([type="checkbox"]),
+    textarea,
+    label select {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      font-weight: 400;
+    }
+    textarea {
+      resize: vertical;
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    footer {
+      justify-content: end;
+      margin-top: 16px;
+    }
+    a {
+      color: #007869;
+    }
+    .file {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .file img {
+      width: 76px;
+      height: 60px;
+      object-fit: contain;
+    }
+    #error {
+      color: #ab372a;
+    }
+    @media (max-width: 1050px) {
+      .board {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+      }
+    }
+    @media (max-width: 650px) {
+      main {
+        margin: 22px auto;
+      }
+      .row {
+        padding: 15px;
+      }
+      .link {
+        flex-basis: 100%;
+      }
+      header small {
+        display: none;
+      }
+      .pair {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .line {
+        gap: 9px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+    }
+    dialog label {
+      margin-bottom: 10px;
+    }
+    dialog textarea {
+      padding: 6px 10px;
+    }
+    footer {
+      position: sticky;
+      bottom: -26px;
+      background: white;
+      padding: 10px 0;
+      border-top: 1px solid #dee5ec;
+      margin-bottom: -16px;
+    }
+  </style>
+  <header>
+    <span class="logo">◎</span><strong>Orbit</strong
+    ><small style="color: #baccda">Product workspace</small
+    ><span class="spacer"></span><span id="member"></span
+    ><button id="logout">Sign out</button>
+  </header>
+  <nav></nav>
+  <main>
+    <div class="line">
+      <div>
+        <h1></h1>
+        <p class="muted" id="subtitle"></p>
+      </div>
+      <span class="spacer"></span
+      ><button class="primary" id="add" disabled></button>
+    </div>
+    <div class="line">
+      <input
+        type="search"
+        placeholder="Search records…"
+        aria-label="Search records"
+      /><select id="filter" aria-label="Filter"></select
+      ><span class="spacer"></span><small id="total"></small>
+    </div>
+    <section></section>
+  </main>
+  <dialog><form></form></dialog>
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const modules = [
+      "My day",
+      "Development",
+      "Products",
+      "Knowledge",
+      "Improvements",
+    ];
+    const nouns = ["task", "project", "product", "article", "improvement"];
+    const stages = {
+      1: ["Initiation", "Design", "Sampling", "Testing", "Launch"],
+      4: ["Feedback", "Planning", "Execution", "Results"],
+    };
+    let members = [],
+      identity;
+    const esc = (value) =>
+      String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    const options = (values, current) =>
+      values
+        .map(
+          (v) =>
+            `<option ${v === current ? "selected" : ""}>${esc(v)}</option>`,
+        )
+        .join("");
+    const today = () => new Date().toLocaleDateString("sv-SE");
+    let records = [],
+      page = 0;
+    async function storage(record) {
+      const response = await fetch(
+        "/records",
+        record
+          ? {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "X-Member": encodeURIComponent(identity),
+              },
+              body: JSON.stringify(record),
+            }
+          : {},
+      );
+      if (response.status === 401) location.reload();
+      if (!response.ok) throw Error(await response.text());
+      if (!record) return response.json();
+    }
+    const member = $("#member"),
+      filter = $("#filter"),
+      search = $("[type=search]"),
+      dialog = $("dialog"),
+      form = $("form");
+    $("#logout").onclick = async () => {
+      const response = await fetch("/logout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+      });
+      if (response.ok || response.status === 401) location.reload();
+      else alert("Unable to sign out.");
+    };
+    search.oninput = filter.onchange = render;
+    $("nav").innerHTML = modules
+      .map((name) => `<button>${name}</button>`)
+      .join("");
+    document
+      .querySelectorAll("nav button")
+      .forEach((b, i) => (b.onclick = () => go(i)));
+    async function refresh() {
+      try {
+        const data = await storage();
+        if (identity && identity !== data.member) return location.reload();
+        identity = member.textContent = data.member;
+        members = data.members;
+        records = data.records;
+        $("#add").disabled = false;
+        render();
+      } catch (e) {
+        $("section").textContent = "Unable to load records. " + e.message;
+      }
+    }
+    function go(i) {
+      page = i;
+      search.value = "";
+      filter.innerHTML = "";
+      document
+        .querySelectorAll("nav button")
+        .forEach((b, j) => b.classList.toggle("active", j === i));
+      $("h1").textContent = modules[i];
+      $("#add").textContent = "+ New " + nouns[i];
+      render();
+      refresh();
+    }
+    function render() {
+      const date = today();
+      const source = records.filter((r) =>
+        page
+          ? r.kind === page
+          : stages[r.kind] && !r.done && r.owner === identity && r.due <= date,
+      );
+      const choices =
+        page === 0
+          ? [modules[1], modules[4]]
+          : stages[page] || [...new Set(source.map((r) => r.category))].sort();
+      filter.innerHTML =
+        `<option value="">All ${page === 0 ? "sources" : stages[page] ? "stages" : "categories"}</option>` +
+        options(choices, filter.value);
+      const query = search.value.trim().toLowerCase();
+      const rows = source.filter(
+        (r) =>
+          (!filter.value ||
+            filter.value ===
+              (page ? r.stage || r.category : modules[r.kind])) &&
+          [
+            r.title,
+            r.details,
+            r.owner,
+            r.due,
+            r.stage,
+            r.category,
+            r.type,
+            r.specs,
+            r.plan,
+            r.progress,
+            r.result,
+            ...r.files.map((f) => f.name),
+          ].some(
+            (v) => typeof v === "string" && v.toLowerCase().includes(query),
+          ),
+      );
+      $("#total").textContent =
+        rows.length + " record" + (rows.length === 1 ? "" : "s");
+      $("#subtitle").textContent = page
+        ? [
+            "",
+            "Track new products from initiation to launch.",
+            "Product profiles, specifications and files.",
+            "Technical documents and frequently asked questions.",
+            "Follow feedback through to results.",
+          ][page]
+        : new Date().toLocaleDateString("en-US", { dateStyle: "full" }) +
+          " · " +
+          source.filter((r) => r.due < date).length +
+          " overdue · " +
+          source.filter((r) => r.due === date).length +
+          " due today";
+      const due = (r) =>
+        r.done
+          ? `<b class="done">Completed · ${esc(r.due)}</b>`
+          : `<b class="${r.due < date ? "late" : ""}">${r.due < date ? "Overdue · " : r.due === date ? "Today · " : ""}${esc(r.due)}</b>`;
+      const empty = '<p class="empty">No records</p>';
+      let html;
+      if (!page) {
+        html =
+          '<div class="panel">' +
+          (rows
+            .sort((a, b) => a.due.localeCompare(b.due))
+            .map(
+              (r) =>
+                `<div class="row"><button class="link" data-id="${esc(r.id)}"><span>${esc(r.title)}</span><small>${modules[r.kind]} · ${esc(r.stage)}</small></button>${due(r)}<button data-complete="${esc(r.id)}">✓ Complete</button></div>`,
+            )
+            .join("") || '<p class="empty">No matching tasks due</p>') +
+          "</div>";
+      } else if (stages[page]) {
+        const cols = filter.value ? [filter.value] : choices;
+        html =
+          `<div class="board" style="--count:${cols.length}">` +
+          cols
+            .map((stage, i) => {
+              const items = rows.filter((r) => r.stage === stage);
+              return `<div class="column" style="--dot:${["#7c87a0", "#478be0", "#9d72e2", "#db9531", "#0a9f8a"][i]}"><h3>${esc(stage)} · ${items.length}</h3>${items.map((r) => `<button class="card" data-id="${esc(r.id)}">${esc(r.title)}<small>${esc(r.progress || r.details)}</small><span>${esc(r.owner)}</span>${due(r)}</button>`).join("") || empty}</div>`;
+            })
+            .join("") +
+          "</div>";
+      } else {
+        html =
+          '<div class="grid">' +
+          (rows
+            .map((r) => {
+              const image = r.files.find((f) =>
+                /^data:image\/(png|jpeg|webp|gif);base64,/.test(f.url),
+              );
+              return `<button class="card" data-id="${esc(r.id)}">${image ? `<img src="${esc(image.url)}" alt="">` : ""}<b>${esc(r.category)}${r.type ? " · " + esc(r.type) : ""}</b>${esc(r.title)}<small>${esc(r.details)}</small><span class="muted">${r.files.length} files</span></button>`;
+            })
+            .join("") || empty) +
+          "</div>";
+      }
+      $("section").innerHTML = html;
+    }
+    $("section").onclick = async (e) => {
+      const b = e.target.closest("button");
+      if (!b) return;
+      const r = records.find(
+        (r) => r.id === (b.dataset.id || b.dataset.complete),
+      );
+      if (b.dataset.id) return edit(r);
+      try {
+        b.disabled = true;
+        await storage({ ...r, done: true, version: r.version + 1 });
+        await refresh();
+      } catch (err) {
+        alert(err.message);
+        refresh();
+      }
+    };
+    $("#add").onclick = () =>
+      edit({ kind: page || 1, owner: identity, due: today(), files: [] });
+    function read(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve({ name: file.name, url: reader.result });
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(file);
+      });
+    }
+    function edit(r) {
+      const k = r.kind,
+        task = stages[k],
+        files = [...r.files];
+      const field = (name, label, type = "text") =>
+        `<label>${label}${Array.isArray(type) ? `<select name="${name}">${options(type, r[name])}</select>` : type === "area" ? `<textarea rows="2" name="${name}">${esc(r[name])}</textarea>` : `<input required pattern=".*\\S.*" type="${type}" name="${name}" value="${esc(r[name])}">`}</label>`;
+      form.innerHTML = `<div class="line"><h2>${r.id ? "Edit" : "New"} ${nouns[k]}</h2><span class="spacer"></span><button type="button" id="close" aria-label="Close">×</button></div>
+${!page && !r.id ? field("source", "Source", [modules[1], modules[4]]) : ""}
+${field("title", k === 2 ? "Product name" : "Title")}
+${task ? `<div class="pair">${field("owner", "Owner", members)}${field("due", "Due date", "date")}</div>${field("stage", "Stage", task)}` : field("category", "Category")}
+${k === 3 ? field("type", "Type", ["Document", "FAQ"]) : ""}
+${field("details", ["", "Notes", "Profile", "Content / answer", "Issue feedback"][k], "area")}
+${k === 2 ? field("specs", "Specifications", "area") : k === 4 ? field("plan", "Solution", "area") + field("progress", "Execution progress", "area") + field("result", "Result", "area") : ""}
+${task ? `<label><input type="checkbox" name="done" ${r.done ? "checked" : ""}> Completed</label>` : `<div id="files"></div><label>Images & attachments (10 MB total)<input type="file" multiple></label>`}
+<p id="error" role="alert"></p><footer><button type="button" id="cancel">Cancel</button><button class="primary">Save</button></footer>`;
+      $("#cancel").onclick = $("#close").onclick = () => dialog.close();
+      if (form.elements.source) {
+        form.elements.source.value = modules[k];
+        form.elements.source.onchange = (e) =>
+          edit({
+            ...r,
+            ...Object.fromEntries(new FormData(form)),
+            kind: modules.indexOf(e.target.value),
+          });
+      }
+      if (!task) {
+        function showFiles() {
+          $("#files").replaceChildren();
+          files.forEach((f, i) => {
+            const row = document.createElement("div"),
+              a = document.createElement("a"),
+              remove = document.createElement("button");
+            row.className = "file";
+            const safe =
+              /^data:(image\/(png|jpeg|webp|gif)|text\/plain|application\/pdf);base64,/.test(
+                f.url,
+              );
+            if (safe && f.url.startsWith("data:image/")) {
+              const img = new Image();
+              img.src = f.url;
+              row.append(img);
+            }
+            a.textContent = f.name;
+            if (f.url.startsWith("data:")) {
+              const bytes = Uint8Array.from(atob(f.url.split(",")[1]), (c) =>
+                c.charCodeAt(0),
+              );
+              a.href = URL.createObjectURL(
+                new Blob([bytes], {
+                  type: safe
+                    ? f.url.slice(5, f.url.indexOf(";"))
+                    : "application/octet-stream",
+                }),
+              );
+              if (safe) {
+                a.target = "_blank";
+                a.rel = "noopener";
+              } else a.download = f.name;
+              dialog.addEventListener(
+                "close",
+                () => URL.revokeObjectURL(a.href),
+                { once: true },
+              );
+            }
+            remove.type = "button";
+            remove.textContent = "Remove";
+            remove.onclick = () => {
+              files.splice(i, 1);
+              showFiles();
+            };
+            row.append(a, remove);
+            $("#files").append(row);
+          });
+        }
+        showFiles();
+      }
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        const save = form.querySelector(".primary");
+        save.disabled = true;
+        try {
+          const data = Object.fromEntries(new FormData(form));
+          delete data.source;
+          const added = Array.from(
+            form.querySelector("[type=file]")?.files || [],
+          );
+          if (
+            added.reduce((s, f) => s + f.size, 0) +
+              files.reduce(
+                (s, f) =>
+                  s +
+                  Math.floor(
+                    (f.url.split(",")[1].replace(/=+$/, "").length * 3) / 4,
+                  ),
+                0,
+              ) >
+            10000000
+          )
+            throw Error("Files exceed 10 MB.");
+          await storage({
+            ...data,
+            title: data.title.trim(),
+            category: data.category?.trim(),
+            kind: k,
+            id: r.id || crypto.randomUUID(),
+            version: (r.version || 0) + 1,
+            done: !!data.done,
+            files: files.concat(await Promise.all(added.map(read))),
+          });
+          dialog.close();
+          await refresh();
+        } catch (err) {
+          $("#error").textContent = err.message;
+        } finally {
+          save.disabled = false;
+        }
+      };
+      dialog.showModal();
+    }
+    go(0);
+    window.onfocus = refresh;
+    let last = today();
+    setInterval(() => {
+      if (today() !== last) {
+        last = today();
+        refresh();
+      }
+    }, 1000);
+  </script>
+</html>
